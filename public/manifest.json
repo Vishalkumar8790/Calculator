@@ -1,0 +1,22 @@
+{
+  "name": "Calculator",
+  "short_name": "Calc",
+  "description": "Installable web calculator and utilities.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/themes/default/images/favicon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/themes/default/images/favicon.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

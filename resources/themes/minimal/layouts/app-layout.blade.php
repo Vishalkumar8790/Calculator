@@ -14,6 +14,13 @@
 </head>
 
 <body>
+    <div id="pwa-install-banner">
+        <span>Install this app on your device for quick access.</span>
+        <div>
+            <button type="button" onclick="promptInstall()">Install</button>
+            <button type="button" class="pwa-close" onclick="dismissInstallBanner()">×</button>
+        </div>
+    </div>
     <x-application-theme-switch />
     <main class="main-wrapper">
         <x-application-navbar />
@@ -45,6 +52,41 @@
     @if (setting('enable_footer_code', 0))
         {!! setting('footer_code') !!}
     @endif
+    <script>
+        window.addEventListener('load', () => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+            }
+        });
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) {
+                banner.style.display = 'flex';
+            }
+        });
+        function promptInstall() {
+            if (!deferredPrompt) {
+                return;
+            }
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(() => {
+                deferredPrompt = null;
+                const banner = document.getElementById('pwa-install-banner');
+                if (banner) {
+                    banner.style.display = 'none';
+                }
+            });
+        }
+        function dismissInstallBanner() {
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) {
+                banner.style.display = 'none';
+            }
+        }
+    </script>
 </body>
 
 </html>

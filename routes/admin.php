@@ -19,6 +19,18 @@ use App\Http\Controllers\Admin\SitemapController;
 use App\Http\Controllers\Admin\WidgetsController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\AnalyticsController;
+use App\Http\Controllers\Admin\ApiKeyController;
+use App\Http\Controllers\Admin\BackupController;
+use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\SeoController;
+use App\Http\Controllers\Admin\SecurityController;
+use App\Http\Controllers\Admin\SubscriptionController;
+use App\Http\Controllers\Admin\SupportTicketController;
+use App\Http\Controllers\Admin\TranslationController;
+use App\Http\Controllers\Admin\ReferralController;
+use App\Http\Controllers\Admin\WalletController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PermissionsController;
 use App\Http\Controllers\Admin\AdvertisementsController;
@@ -98,6 +110,57 @@ Route::group(
         // Settings
         Route::get('/settings', [SettingsController::class, 'index'])->name('admin.settings')->can('manage settings');
         Route::post('/settings', [SettingsController::class, 'update'])->name('admin.settings.update')->can('manage settings');
+
+        // Analytics
+        Route::get('/analytics', [AnalyticsController::class, 'index'])->name('admin.analytics')->can('view analytics');
+
+        // SEO
+        Route::get('/seo', [SeoController::class, 'index'])->name('admin.seo')->can('manage seo');
+        Route::post('/seo', [SeoController::class, 'update'])->name('admin.seo.update')->can('manage seo');
+
+        // Reviews
+        Route::get('/reviews', [ReviewController::class, 'index'])->name('admin.reviews')->can('manage reviews');
+        Route::get('/reviews/{review}/approve', [ReviewController::class, 'approve'])->name('admin.reviews.approve')->can('manage reviews');
+        Route::get('/reviews/{review}/reject', [ReviewController::class, 'reject'])->name('admin.reviews.reject')->can('manage reviews');
+
+        // Notifications
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('admin.notifications')->can('manage notifications');
+        Route::get('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('admin.notifications.read')->can('manage notifications');
+
+        // Support Tickets
+        Route::get('/support-tickets', [SupportTicketController::class, 'index'])->name('admin.support_tickets')->can('manage support tickets');
+        Route::get('/support-tickets/{ticket}', [SupportTicketController::class, 'show'])->name('admin.support_tickets.show')->can('manage support tickets');
+        Route::post('/support-tickets/{ticket}/status/{status}', [SupportTicketController::class, 'updateStatus'])->name('admin.support_tickets.status')->can('manage support tickets');
+
+        // Security
+        Route::get('/security', [SecurityController::class, 'index'])->name('admin.security')->can('manage security');
+        Route::post('/security', [SecurityController::class, 'update'])->name('admin.security.update')->can('manage security');
+
+        // Subscriptions
+        Route::get('/subscriptions', [SubscriptionController::class, 'index'])->name('admin.subscriptions')->can('manage subscriptions');
+        Route::get('/subscriptions/{subscription}', [SubscriptionController::class, 'show'])->name('admin.subscriptions.show')->can('manage subscriptions');
+        Route::post('/subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel'])->name('admin.subscriptions.cancel')->can('manage subscriptions');
+
+        // Wallets
+        Route::get('/wallets', [WalletController::class, 'index'])->name('admin.wallets')->can('manage wallets');
+        Route::get('/wallets/{wallet}/transactions', [WalletController::class, 'transaction'])->name('admin.wallets.transaction')->can('manage wallets');
+
+        // Referrals
+        Route::get('/referrals', [ReferralController::class, 'index'])->name('admin.referrals')->can('manage referrals');
+        Route::get('/referrals/{referral}', [ReferralController::class, 'details'])->name('admin.referrals.show')->can('manage referrals');
+
+        // API Keys
+        Route::get('/api-keys', [ApiKeyController::class, 'index'])->name('admin.api_keys')->can('manage api keys');
+        Route::get('/api-keys/create', [ApiKeyController::class, 'create'])->name('admin.api_keys.create')->can('manage api keys');
+        Route::post('/api-keys', [ApiKeyController::class, 'store'])->name('admin.api_keys.store')->can('manage api keys');
+
+        // Backup Manager
+        Route::get('/backup', [BackupController::class, 'index'])->name('admin.backup')->can('manage backups');
+        Route::get('/backup/download/{filename}', [BackupController::class, 'download'])->name('admin.backup.download')->can('manage backups');
+
+        // Translation
+        Route::get('/translations', [TranslationController::class, 'index'])->name('admin.translations')->can('manage translations');
+        Route::get('/translations/{locale}/edit', [TranslationController::class, 'edit'])->name('admin.translations.edit')->can('manage translations');
 
         //tools
         Route::get('/tools', [ToolsController::class, 'index'])->name('admin.tools')->can('manage tools');
